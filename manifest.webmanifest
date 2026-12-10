@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "WerkstattDB – Werkstatt & Lager",
+  "short_name": "WerkstattDB",
+  "description": "Artikel und Bestände in deiner Werkstatt verwalten.",
+  "lang": "de-DE",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f5",
+  "theme_color": "#172b2a",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
