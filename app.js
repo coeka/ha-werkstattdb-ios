@@ -103,3 +103,23 @@ $("voice").addEventListener("click", () => {
 });
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
 loadData();
+
+$("dialog-review").addEventListener("click", async () => {
+  const button = $("dialog-review");
+  button.disabled = true;
+  $("dialog-cards").replaceChildren();
+  try {
+    const data = await api("api/apple/preview", {method:"POST", cache:"no-store", body:JSON.stringify({original:$("dialog-original").value,output:JSON.parse($("dialog-output").value)})});
+    const add = (tag, text, parent) => {const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;};
+    for (const article of data.articles) {
+      const f=article.fields, card=add("article","",$("dialog-cards"));
+      card.className="dialog-article";
+      add("strong",f.name || "Unbekannter Artikel",card);
+      add("p",[f.hersteller,f.modell,f.beschreibung].filter(Boolean).join(" · "),card);
+      add("p", (f.richtung==="in"?"+":f.richtung==="out"?"−":"")+(f.menge??"?")+" "+(f.einheit||"")+" · "+(f.lagerort||"Lagerort fehlt"),card);
+    }
+    for (const question of [...data.questions,...(data.warnings||[])]) add("p",question,$("dialog-cards"));
+    $("dialog-message").textContent="Vorschau geprüft. Nichts gebucht.";
+  } catch(e) { $("dialog-message").textContent=e.message; }
+  finally {button.disabled=false;}
+});
