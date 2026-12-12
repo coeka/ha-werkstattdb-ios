@@ -36,6 +36,7 @@
       <button class="tab active" data-view="items">Artikel</button>
       <button class="tab" data-view="stock">Bestand buchen</button>
       <button class="tab" data-view="locations">Lagerorte</button>
+      <button class="tab" data-view="dialog">Sprache</button>
     </nav>
 
     <section id="view-items" class="view active">
@@ -63,12 +64,29 @@
       <div class="section-heading"><div><p class="eyebrow">LAGERSTRUKTUR</p><h2>Alle Lagerorte</h2></div></div>
       <div id="location-list" class="panel location-list"><div class="empty">Lade Lagerorte …</div></div>
     </section>
+    <section id="view-dialog" class="view">
+      <div class="section-heading"><div><p class="eyebrow">SPRACHASSISTENT</p><h2>Werkstatt erfassen</h2></div></div>
+      <div class="panel">
+        <p>Starte den Siri-Kurzbefehl auf deinem iPhone. Die lokale KI verarbeitet deine Spracheingabe.</p>
+        <a class="primary-button shortcut-link" href="shortcuts://run-shortcut?name=Werkstatt">Werkstatt starten</a>
+        <p class="hint">Benötigt den eingerichteten Kurzbefehl „Werkstatt“. Die Browseroberfläche selbst hat keinen direkten Zugriff auf Apple Intelligence.</p>
+        <p id="dialog-message" role="status"></p>
+        <h3>Erkannte Artikel prüfen</h3>
+        <label for="dialog-original">Originaltext</label>
+        <textarea id="dialog-original" rows="3" maxlength="4000"></textarea>
+        <label for="dialog-output">KI-Ergebnis (JSON, optionaler Entwicklertest)</label>
+        <textarea id="dialog-output" rows="5"></textarea>
+        <button id="dialog-review" class="secondary-button" type="button">Vorschau prüfen</button>
+        <div id="dialog-cards" aria-live="polite"></div>
+      </div>
+    </section>
   </main>
 
   <nav class="bottom-nav" aria-label="Navigation">
     <button class="bottom-link active" data-view="items"><span>⌕</span>Artikel</button>
     <button class="bottom-link" data-view="stock"><span>⇄</span>Buchen</button>
     <button class="bottom-link" data-view="locations"><span>▤</span>Lagerorte</button>
+    <button class="bottom-link" data-view="dialog"><span>◉</span>Sprache</button>
   </nav>
 
   <dialog id="confirm-dialog" class="confirm-dialog">
