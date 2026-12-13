@@ -1,0 +1,16 @@
+name: Build signed shortcut
+on:
+  workflow_dispatch:
+jobs:
+  sign:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check source workflow
+        run: test -f shortcuts/Werkstatt-unsigned.plist
+      - name: Sign with Apple CLI
+        run: shortcuts sign --mode anyone --input shortcuts/Werkstatt-unsigned.plist --output Werkstatt.shortcut
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Werkstatt-shortcut
+          path: Werkstatt.shortcut
